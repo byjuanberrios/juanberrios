@@ -70,9 +70,19 @@ export const cmsWishlistLoader = (): Loader => ({
       return;
     }
 
-    const res = await fetch(`${cmsUrl}/api/public/wishlist`);
-    if (!res.ok) throw new Error(`CMS wishlist: ${res.status} ${await res.text()}`);
-    const { items } = (await res.json()) as { items: CmsItem[] };
+    let items: CmsItem[];
+    try {
+      const res = await fetch(`${cmsUrl}/api/public/wishlist`);
+      if (!res.ok) throw new Error(`CMS wishlist: ${res.status} ${await res.text()}`);
+      ({ items } = (await res.json()) as { items: CmsItem[] });
+    } catch (error) {
+      if (import.meta.env.PROD) throw error;
+      logger.warn(
+        `No se pudo conectar al CMS (${cmsUrl}): ${error instanceof Error ? error.message : error}. La wishlist quedará vacía.`,
+      );
+      store.clear();
+      return;
+    }
 
     store.clear();
     for (const [position, item] of items.entries()) {
