@@ -5,7 +5,6 @@
 @theme {
     --font-sans: var(--font-geist), sans-serif;
     --font-serif: var(--font-newsreader), serif;
-    --tracking-wide: -0.01em;
     --color-vivid: #F83001;
     --color-vivid-light: #FF5731;
     --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -89,31 +88,19 @@
 
   .post {
     max-width: 68ch;
+    line-height: 1.75;
 
-    p,
-    ol,
-    ul,
-    pre,
-    figure {
-        margin-block: calc(var(--spacing) * 5);
-        line-height: 1.75;
+    blockquote > :where(*) + :where(*),
+    li > :where(*) + :where(*) {
+      margin-top: calc(var(--spacing) * 3);
     }
 
     p:has(> img:only-child) {
-      margin-block: calc(var(--spacing) * 12);
       margin-inline: calc(var(--spacing) * -4);
 
       img {
         display: block;
         border-radius: 8px;
-      }
-
-      &:has(+ p > img:only-child) {
-        margin-bottom: calc(var(--spacing) * 2);
-      }
-
-      & + p:has(> img:only-child) {
-        margin-top: calc(var(--spacing) * 2);
       }
     }
 
@@ -128,74 +115,45 @@
       }
     }
 
-    blockquote {
-      margin-top: calc(var(--spacing) * -0.5);
-      margin-bottom: calc(var(--spacing) * 8);
-      line-height: var(--leading-relaxed);
-    }
-
     h1, h2, h3, h4, h5, h6 {
-      letter-spacing: var(--tracking-wide);
+      letter-spacing: var(--tracking-tight);
       font-weight: var(--font-weight-medium);
+      line-height: var(--leading-snug);
     }
 
     h2 {
-      font-size: calc(var(--text-2xl) * 0.95);
-      /* font-size: var(--text-2xl); */
-      line-height: 145%;
-      margin-top: calc(var(--spacing) * 11);
-      &~p {
-        margin-top: calc(var(--spacing) * 4);
-      }
+      font-size: var(--text-xl);
     }
 
     h3 {
-      font-size: var(--text-xl);
-      line-height: 150%;
-      margin-top: calc(var(--spacing) * 10);
-      &~p {
-        margin-top: calc(var(--spacing) * 4);
-      }
-    }
-
-    h4,
-    h5,
-    h6 {
-        line-height: 160%;
+      font-size: var(--text-lg);
     }
 
     h4 {
       font-size: var(--text-base);
-      letter-spacing: calc(var(--text-lg) * 0.5 / 100);
-      margin-top: calc(var(--spacing) * 9);
-      &~p {
-        margin-top: calc(var(--spacing) * 3);
-      }
     }
 
     h5 {
       font-size: var(--text-sm);
-      letter-spacing: calc(var(--text-lg) * 0.5 / 100);
-      margin-top: calc(var(--spacing) * 8);
-      &~p {
-        margin-top: calc(var(--spacing) * 3);
-      }
     }
 
     h6 {
       font-size: var(--text-xs);
-      letter-spacing: calc(var(--text-lg) * 0.5 / 100);
-      margin-top: calc(var(--spacing) * 7);
-      &~p {
-        margin-top: calc(var(--spacing) * 3);
-      }
+    }
+
+    @media (min-width: 768px) {
+      h2 { font-size: var(--text-2xl); }
+      h3 { font-size: var(--text-xl); }
+      h4 { font-size: var(--text-lg); }
+      h5 { font-size: var(--text-base); }
+      h6 { font-size: var(--text-sm); }
     }
 
     ul,
     ol {
         padding-left: calc(var(--spacing) * 5);
-        li {
-            margin-block: calc(var(--spacing) * 0.6);
+        li + li {
+            margin-top: calc(var(--spacing) * 2);
         }
     }
 
@@ -218,6 +176,55 @@
       }
     }
   }
+  .post,
+  .post > div:not([class]) {
+    /*
+      Ritmo vertical: el espacio se pone solo entre hermanos directos
+      (margin-top), nunca abajo, para que no haya márgenes que colapsen.
+      Aplica a los hijos de .post y a los de un <div> sin clase dentro
+      del post (wrappers en MDX). Todos los selectores pesan lo mismo,
+      así que gana la regla que aparece más abajo.
+    */
+    > :where(*) + :where(*) {
+      margin-top: calc(var(--spacing) * 5);
+    }
+
+    /* Bloques: imágenes, figuras, embeds y componentes */
+    > :where(*) + :where(figure, iframe, div[class], p:has(> img:only-child)),
+    > :where(figure, iframe, div[class], p:has(> img:only-child)) + :where(*) {
+      margin-top: calc(var(--spacing) * 10);
+    }
+
+    > :where(p:has(> img:only-child)) + :where(p:has(> img:only-child)) {
+      margin-top: calc(var(--spacing) * 2);
+    }
+
+    > :where(*) + :where(.footnotes) {
+      margin-top: calc(var(--spacing) * 12);
+    }
+
+    > :where(*) + :where(h2) {
+      margin-top: calc(var(--spacing) * 12);
+    }
+
+    > :where(*) + :where(h3) {
+      margin-top: calc(var(--spacing) * 10);
+    }
+
+    > :where(*) + :where(h4, h5, h6) {
+      margin-top: calc(var(--spacing) * 8);
+    }
+
+    > :where(*) + :where(hr),
+    > :where(hr) + :where(*) {
+      margin-top: calc(var(--spacing) * 16);
+    }
+
+    > :where(h2, h3, h4, h5, h6) + :where(*) {
+      margin-top: calc(var(--spacing) * 4);
+    }
+  }
+
   .dark .post {
     a {
       &:hover {
@@ -238,8 +245,8 @@
     figcaption {
         font-size: var(--text-sm);
         color: var(--color-stone-500);
-        margin-top: calc(var(--spacing) * 2.2);
-        line-height: 160%;
+        margin-top: calc(var(--spacing) * 2);
+        line-height: var(--leading-relaxed);
     }
   }
 
@@ -257,17 +264,15 @@
 
   pre {
     position: relative;
-    border-radius: var(--space-xs);
     font-size: var(--text-sm);
     padding: 0;
     overflow: auto;
-    margin-block: calc(var(--spacing) * 5);
     background-color: var(--color-zinc-700) !important;
     color: var(--color-zinc-900) !important;
     border-radius: calc(var(--spacing) * 2);
 
     code {
-      line-height: 160%;
+      line-height: var(--leading-relaxed);
       padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
       display: block;
       position: relative;
@@ -294,7 +299,6 @@
   }
 
   hr {
-    margin-block: calc(var(--spacing) * 16);
     border-color: var(--color-zinc-300);
     width: 25%;
     margin-inline: auto;
@@ -304,7 +308,7 @@
   }
 
   .footnotes {
-    margin: calc(var(--spacing) * 12) 0;
+    padding-top: calc(var(--spacing) * 5);
     border-top: dashed 1px var(--color-zinc-200);
     font-size: var(--text-sm);
     h2 { 
@@ -324,7 +328,6 @@
   }
 
   iframe {
-    margin-block: calc(var(--spacing) * 10);
     max-width: 100%;
     &[src^="https://www.youtube.com/"] {
         border-radius: var(--spacing);
@@ -335,11 +338,11 @@
   }
 
   blockquote {
-    border-left: solid 1px var(--color-lime-400);
+    border-left: solid 1px var(--color-vivid);
     padding-left: calc(var(--spacing) * 4);
   }
   .dark blockquote {
-    border-left: solid 1px var(--color-lime-800);
+    border-left: solid 1px var(--color-vivid-light);
   }
 
   .twitter-tweet {
@@ -361,10 +364,10 @@
   line-height: 1.4;
 }
 .message-body a {
-  text-decoration-color: var(--color-lime-500);
+  text-decoration-color: var(--color-vivid);
 }
-.message-body a:hover {
-  text-decoration-color: var(--color-lime-600);
+.dark .message-body a {
+  text-decoration-color: var(--color-vivid-light);
 }
 
 @theme inline {
