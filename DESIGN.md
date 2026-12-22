@@ -14,15 +14,12 @@ colors:
   ink-soft:
     value: "oklch(0.871 0.006 286)"
     role: Dark-mode body text (zinc-200).
-  garden-lime:
-    value: "oklch(0.839 0.179 122)"
-    role: The single accent. Blockquote stripe, Message tint. Used on <=5% of any screen.
-  garden-lime-deep:
-    value: "oklch(0.768 0.188 122)"
-    role: Lime hover / gradient stop (lime-500).
-  garden-lime-dark:
-    value: "oklch(0.466 0.145 122)"
-    role: Dark-mode blockquote stripe (lime-800).
+  vivid:
+    value: "#F83001"
+    role: The single accent (light mode). Menu icon, blockquote stripe, Message link underline, footnote refs. Used on <=5% of any screen.
+  vivid-light:
+    value: "#FF5731"
+    role: The single accent in dark mode.
   header-stone:
     value: "oklch(0.823 0.003 74)"
     role: Light header pill base (stone-300 at 50% opacity in use).
@@ -44,10 +41,10 @@ colors:
 typography:
   display:
     fontFamily: "Geist, var(--font-geist), system-ui, sans-serif"
-    fontSize: "clamp(1.875rem, 5vw, 3rem)"
-    fontWeight: 600
-    lineHeight: "135%"
-    letterSpacing: "0.02em"
+    fontSize: "text-3xl md:text-5xl (1.875rem → 3rem)"
+    fontWeight: 500
+    lineHeight: "1.25"
+    letterSpacing: "-0.025em"
   sans:
     fontFamily: "Geist, var(--font-geist), system-ui, sans-serif"
     fontSize: "1rem"
@@ -56,7 +53,7 @@ typography:
     letterSpacing: "normal"
   body:
     fontFamily: "Newsreader, var(--font-newsreader), Georgia, serif"
-    fontSize: "clamp(0.875rem, 0.25vw + 0.85rem, 1.125rem)"
+    fontSize: "text-base md:text-lg (1rem → 1.125rem)"
     fontWeight: 400
     lineHeight: "1.75"
     letterSpacing: "normal"
@@ -125,17 +122,17 @@ The site explicitly rejects SaaS landing-page tropes — no hero-metric stat blo
 
 **Key Characteristics:**
 - Reading-first: 68ch measure, 1.75 leading, serif body, contrast tuned for long sessions.
-- One voice: a single lime accent on ≤5% of any screen. Its rarity is the point.
+- One voice: a single vivid accent on ≤5% of any screen. Its rarity is the point.
 - Flat by default: no box-shadows on content; depth comes from opacity, tonal layering, and one ambient blur on the floating header.
 - Underline, don't button-ify: links use a thin underline that deepens on hover; never colored backgrounds or pill buttons for in-prose links.
-- Hand-crafted details: dashed-leader post lists, lime blockquote stripe, a floating blurred nav pill.
+- Hand-crafted details: dashed-leader post lists, vivid blockquote stripe, a floating blurred nav pill.
 
 ## 2. Colors: The Editorial Sanctuary Palette
 
-A warm-stone paper, a quiet near-black ink, and one garden-lime accent that marks hand-picked details. That's the whole palette.
+A warm-stone paper, a quiet near-black ink, and one vivid accent that marks hand-picked details. That's the whole palette.
 
 ### Primary
-- **Garden Lime** (oklch(0.839 0.179 122) / #A3E635): The single accent. Appears as the blockquote left stripe, the Message component's gradient tint, and the inline-message link underline. Never used for body text, never used for large fills. In dark mode the stripe deepens to **Garden Lime Dark** (oklch(0.466 0.145 122) / #3F6212, lime-800); the Message tint uses **Garden Lime Deep** (oklch(0.768 0.188 122) / #84CC16, lime-500) as the gradient stop.
+- **Vivid** (#F83001, `--color-vivid`) / **Vivid Light** (#FF5731, `--color-vivid-light`, dark mode): The single accent. Appears in the menu icon, the blockquote left stripe, the link underline inside Message, footnote references and post-link hovers in dark mode. Never used for body text, never used for large fills.
 
 ### Neutral
 - **Warm Stone Paper** (oklch(0.870 0.002 74) / #E7E5E4, stone-200): The light body background. A warm-neutral that reads as stone, not cream. Chosen specifically to refuse the beige-default.
@@ -147,7 +144,7 @@ A warm-stone paper, a quiet near-black ink, and one garden-lime accent that mark
 - **Divider** (oklch(0.922 0.004 286) / zinc-200) / **Divider Dark** (oklch(0.370 0.013 286) / zinc-700): Horizontal rules and section borders. The post `<hr>` is 25% width, centered, dashed or solid.
 
 ### Named Rules
-**The One Voice Rule.** The Garden Lime accent appears on ≤5% of any screen — the blockquote stripe, the Message tint, and that's it. Its rarity is the point. If you reach for it anywhere else, stop.
+**The One Voice Rule.** The Vivid accent appears on ≤5% of any screen — the menu icon, the blockquote stripe, Message links, footnote refs, and that's it. Its rarity is the point. If you reach for it anywhere else, stop.
 
 **The No-Beige Rule.** The light body is Warm Stone Paper (stone-200), not cream, sand, paper, parchment, or any near-white warm-tinted neutral in the OKLCH L 0.84–0.97 / C < 0.06 / hue 40–100 band. Warmth lives in the type and the voice, not the background.
 
@@ -159,14 +156,21 @@ A warm-stone paper, a quiet near-black ink, and one garden-lime accent that mark
 **Character:** A two-family system on a contrast axis. Newsreader (a transitional serif) carries all reading — generous, warm, built for long measure. Geist (a geometric sans) carries everything else — page titles, post headings, navigation, labels, dates, tags, and UI — it's the single orientation layer, quiet and functional at every size. The pairing is serif-for-reading + sans-for-everything-else: editorial, not decorative.
 
 ### Hierarchy
-- **Display** (Geist, 600, clamp(1.875rem, 5vw, 3rem), 135% line-height, 0.02em tracking): Page titles (Bookmarks, Playlists, /this, posts index) and individual post titles. The largest type on the site; never larger than 3rem.
-- **Post Heading H2** (Geist, 600, 1.25rem → 1.375rem, 145% line-height, 0.02em tracking): Section headings inside posts.
-- **Post Heading H3** (Geist, 600, 1.125rem → 1.375rem, 150% line-height): Sub-section headings inside posts.
-- **UI Heading** (Geist, 600, 1rem, 1.625 line-height): The non-post h1–h6 base; section labels like "Posts", "Sobre mi", year headers in the archive.
-- **Body** (Newsreader, 400, clamp(0.875rem, 0.25vw + 0.85rem, 1.125rem), 1.75 line-height): All prose. Capped at 68ch via the `.post` container. This is the reading unit.
-- **Label** (Geist, 400–600, 0.75rem–0.875rem, 1.5 line-height): Navigation items, dates, tags, "Siguiente" / "Anterior" labels, footer text. Resting state at opacity 0.5–0.8 (but see The Opacity-Honest Rule below).
+All sizes come from Tailwind's default scale; responsive changes use `md:` breakpoints.
+
+- **Display** (Geist, 500, `text-3xl md:text-5xl`, `leading-tight`, `tracking-tight`): Every h1 — page titles (Bookmarks, Playlists, /this, posts index), post titles and wiki entries. The largest type on the site.
+- **Post Heading H2** (Geist, 500, `text-xl md:text-2xl`, `leading-snug`, `tracking-tight`): Section headings inside posts.
+- **Post Heading H3** (Geist, 500, `text-lg md:text-xl`, `leading-snug`, `tracking-tight`): Sub-section headings inside posts. H4/H5/H6 step down to `text-base md:text-lg` / `text-sm md:text-base` / `text-xs md:text-sm`. Post headings get their size from `global.css`; every h1 sets its size explicitly in markup.
+- **UI Heading** (Geist, 500–600, `text-base`, 1.625 line-height): The non-post h1–h6 base; section labels like "Posts", "Sobre mi", year headers in the archive.
+- **Body** (Newsreader, 400, `text-base md:text-lg` via `.prose`, 1.75 line-height): All prose. Capped at 68ch via the `.post` container. This is the reading unit. Outside `.prose`, `body` defaults to `text-sm md:text-base lg:text-lg`.
+- **UI** (Geist, 400–600, `text-sm md:text-base`): Post titles in lists, tags, page-navigation links.
+- **Meta** (Geist, 400–600, `text-xs md:text-sm`): Dates, "Siguiente" / "Anterior" labels, footer text. Figcaptions, footnotes and code use a fixed `text-sm`. Resting state at opacity 0.5–0.8 (but see The Opacity-Honest Rule below).
 
 ### Named Rules
+**The Tailwind Scale Rule.** Every font size comes from Tailwind's default scale: `text-*` utilities in markup, `var(--text-*)` in CSS. No arbitrary values (`text-[1.8rem]`), no `calc()` on font sizes, no custom size tokens. If something needs a different size, pick the nearest step.
+
+**The Vertical Rhythm Rule.** Inside `.post`, line-height is set once (1.75) and inherited by paragraphs, lists and quotes; headings use `leading-snug`, small text (figcaptions, code) `leading-relaxed`. Spacing goes only between direct siblings as `margin-top`, never as margin-bottom: 20px (`spacing*5`) between text blocks, 40px around blocks (images, figures, iframes, components), 48px before h2, 40px before h3, 32px before h4–h6, 16px after any heading, 64px around `hr`. Components and posts don't add their own outer margins; the container owns the rhythm. The same rhythm applies inside a class-less `<div>` used as a wrapper in MDX.
+
 **The 68-Character Rule.** The `.post` container is `max-width: 68ch`. The post column is the reading unit, not the page width. Never widen it; never let prose flow full-bleed.
 
 **The Underline Rule.** In-prose links use a thin underline (`text-decoration: underline; text-underline-offset: 0.2rem; text-decoration-thickness: 0.05em`) that deepens from Underline Faint to Ink Body on hover. Never use colored backgrounds, pill buttons, or gradient text for in-prose links. Page-navigation links ("Todos los posts", "Siguiente", "Anterior", "Créditos") follow the same treatment.
@@ -199,13 +203,13 @@ A fixed pill at `bottom-4` on mobile / `top-12` on desktop, centered, with `head
 - **States:** menu items rest at `opacity-80`, hover to `opacity-100`.
 
 ### Blockquote
-- **Style:** `border-left: solid 1px garden-lime` (lime-400) in light mode, `garden-lime-dark` (lime-800) in dark. `padding-left: calc(var(--spacing) * 4)`.
+- **Style:** `border-left: solid 1px var(--color-vivid)` in light mode, `var(--color-vivid-light)` in dark. `padding-left: calc(var(--spacing) * 4)`.
 - **Never:** a border-left wider than 1px (see absolute bans — side-stripe borders). The stripe is exactly 1px.
 
 ### Message (callout)
-A lime-tinted callout for personal notes (e.g. "Mejorando Linkeee"). A `::before` pseudo-element paints a `linear-gradient(135deg, rgba(190,242,100,0.16) 0%, rgba(190,242,100,0.02) 100%)` tint at full opacity in light mode; in dark mode the stops shift to `rgba(132,204,22,0.14)` / `rgba(132,204,22,0.02)`. The body uses Newsreader at 1.4 line-height; links inside use lime-500 underline.
+A quiet callout for personal notes (e.g. "Mejorando Linkeee"): `bg-stone-200` / `dark:bg-zinc-800` with a hairline `stone-300` / `zinc-700` border. The body uses Geist `text-sm` at 1.4 line-height; links inside use a `vivid` underline (`vivid-light` in dark).
 - **Shape:** rounded default (10px).
-- **Never:** a solid lime fill — only the 16%-opacity gradient tint.
+- **Never:** an accent-colored fill; the accent lives only in the link underline.
 
 ### Featured Music (playlist card)
 An album-art + links card for the playlists page. Square cover image, artist/release metadata, and Spotify / Apple Music links. Small variant (annual playlists) and default variant.
@@ -213,7 +217,7 @@ An album-art + links card for the playlists page. Square cover image, artist/rel
 - **Links:** external, `target="_blank" rel="noopener noreferrer"`.
 
 ### Prose Container (.post)
-The reading unit. `max-width: 68ch`, Newsreader, 1.75 leading on paragraphs. Headings switch to Geist with 0.02em tracking. Lists use a hollow-bullet `◦` marker. Code blocks get a sticky language label via `pre::before { content: attr(data-language) }`. The footnotes section hides its h2 and dims to `opacity: 0.7`.
+The reading unit. `max-width: 68ch`, Newsreader, 1.75 leading set once on `.post`; vertical spacing follows The Vertical Rhythm Rule. Headings switch to Geist with `tracking-tight`. Lists use a hollow-bullet `◦` marker. Code blocks get a sticky language label via `pre::before { content: attr(data-language) }`. The footnotes section hides its h2 and dims to `opacity: 0.7`.
 
 ## 6. Do's and Don'ts
 
@@ -226,7 +230,7 @@ The reading unit. `max-width: 68ch`, Newsreader, 1.75 leading on paragraphs. Hea
 - **Do** keep the header's backdrop-blur as the single ambient lift. It earns its place by floating over scrolling content.
 
 ### Don't:
-- **Don't** use the Garden Lime accent on more than 5% of any screen. Per The One Voice Rule, it's the blockquote stripe and the Message tint — nothing else.
+- **Don't** use the Vivid accent on more than 5% of any screen. Per The One Voice Rule, it's reserved for the details listed there.
 - **Don't** use SaaS landing-page tropes: hero-metric stat blocks (big number + small label), gradient accents, saturated banner sections, identical icon-card grids. This is a personal blog, not a product launch.
 - **Don't** use brutalist / maximalist type: oversized display that sacrifices readability for impact, type experiments that turn the page into noise. The writing is the point; the type serves it.
 - **Don't** use a warm beige / cream / sand / paper / parchment body background. The No-Beige Rule: the light body is Warm Stone Paper (stone-200), and warmth lives in the type and voice, not the bg.
