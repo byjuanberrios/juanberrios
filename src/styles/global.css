@@ -5,6 +5,7 @@
 @theme {
     --font-sans: var(--font-geist), sans-serif;
     --font-serif: var(--font-newsreader), serif;
+    --tracking-heading: -0.01em;
     --color-vivid: #F83001;
     --color-vivid-light: #FF5731;
     --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -57,14 +58,19 @@
     }
   }
 
+  /*
+    Párrafos: paso de Tailwind + un ajuste fino (única excepción a la
+    escala). Para afinar, cambia solo --prose-nudge.
+  */
   .prose {
+    --prose-nudge: 0.5px;
     font-family: var(--font-serif);
-    font-size: var(--text-base);
+    font-size: calc(var(--text-base) + var(--prose-nudge));
   }
 
   @media (min-width: 768px) {
     .prose {
-      font-size: var(--text-lg);
+      font-size: calc(var(--text-lg) + var(--prose-nudge));
     }
   }
 
@@ -75,7 +81,7 @@
   }
 
   .lateral-spacing {
-    padding-inline: calc(var(--spacing) * 7);
+    padding-inline: calc(var(--spacing) * 6);
     margin-inline: auto;
     max-width: var(--container-2xl);
   }
@@ -116,7 +122,7 @@
     }
 
     h1, h2, h3, h4, h5, h6 {
-      letter-spacing: var(--tracking-tight);
+      letter-spacing: var(--tracking-heading);
       font-weight: var(--font-weight-medium);
       line-height: var(--leading-snug);
     }

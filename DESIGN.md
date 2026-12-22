@@ -159,15 +159,15 @@ A warm-stone paper, a quiet near-black ink, and one vivid accent that marks hand
 All sizes come from Tailwind's default scale; responsive changes use `md:` breakpoints.
 
 - **Display** (Geist, 500, `text-3xl md:text-5xl`, `leading-tight`, `tracking-tight`): Every h1 — page titles (Bookmarks, Playlists, /this, posts index), post titles and wiki entries. The largest type on the site.
-- **Post Heading H2** (Geist, 500, `text-xl md:text-2xl`, `leading-snug`, `tracking-tight`): Section headings inside posts.
-- **Post Heading H3** (Geist, 500, `text-lg md:text-xl`, `leading-snug`, `tracking-tight`): Sub-section headings inside posts. H4/H5/H6 step down to `text-base md:text-lg` / `text-sm md:text-base` / `text-xs md:text-sm`. Post headings get their size from `global.css`; every h1 sets its size explicitly in markup.
+- **Post Heading H2** (Geist, 500, `text-xl md:text-2xl`, `leading-snug`, `tracking-heading` -0.01em): Section headings inside posts.
+- **Post Heading H3** (Geist, 500, `text-lg md:text-xl`, `leading-snug`, `tracking-heading`): Sub-section headings inside posts. H4/H5/H6 step down to `text-base md:text-lg` / `text-sm md:text-base` / `text-xs md:text-sm`. Post headings get their size from `global.css`; every h1 sets its size explicitly in markup.
 - **UI Heading** (Geist, 500–600, `text-base`, 1.625 line-height): The non-post h1–h6 base; section labels like "Posts", "Sobre mi", year headers in the archive.
-- **Body** (Newsreader, 400, `text-base md:text-lg` via `.prose`, 1.75 line-height): All prose. Capped at 68ch via the `.post` container. This is the reading unit. Outside `.prose`, `body` defaults to `text-sm md:text-base lg:text-lg`.
+- **Body** (Newsreader, 400, `text-base md:text-lg` + 0.5px via `.prose`, 1.75 line-height): All prose. Capped at 68ch via the `.post` container. This is the reading unit. Outside `.prose`, `body` defaults to `text-sm md:text-base lg:text-lg`.
 - **UI** (Geist, 400–600, `text-sm md:text-base`): Post titles in lists, tags, page-navigation links.
 - **Meta** (Geist, 400–600, `text-xs md:text-sm`): Dates, "Siguiente" / "Anterior" labels, footer text. Figcaptions, footnotes and code use a fixed `text-sm`. Resting state at opacity 0.5–0.8 (but see The Opacity-Honest Rule below).
 
 ### Named Rules
-**The Tailwind Scale Rule.** Every font size comes from Tailwind's default scale: `text-*` utilities in markup, `var(--text-*)` in CSS. No arbitrary values (`text-[1.8rem]`), no `calc()` on font sizes, no custom size tokens. If something needs a different size, pick the nearest step.
+**The Tailwind Scale Rule.** Every font size comes from Tailwind's default scale: `text-*` utilities in markup, `var(--text-*)` in CSS. No arbitrary values (`text-[1.8rem]`), no `calc()` on font sizes, no custom size tokens. If something needs a different size, pick the nearest step. The one exception is `.prose`: its Tailwind step plus `--prose-nudge` (0.5px), so paragraphs read slightly larger without jumping a full step.
 
 **The Vertical Rhythm Rule.** Inside `.post`, line-height is set once (1.75) and inherited by paragraphs, lists and quotes; headings use `leading-snug`, small text (figcaptions, code) `leading-relaxed`. Spacing goes only between direct siblings as `margin-top`, never as margin-bottom: 20px (`spacing*5`) between text blocks, 40px around blocks (images, figures, iframes, components), 48px before h2, 40px before h3, 32px before h4–h6, 16px after any heading, 64px around `hr`. Components and posts don't add their own outer margins; the container owns the rhythm. The same rhythm applies inside a class-less `<div>` used as a wrapper in MDX.
 
@@ -217,7 +217,7 @@ An album-art + links card for the playlists page. Square cover image, artist/rel
 - **Links:** external, `target="_blank" rel="noopener noreferrer"`.
 
 ### Prose Container (.post)
-The reading unit. `max-width: 68ch`, Newsreader, 1.75 leading set once on `.post`; vertical spacing follows The Vertical Rhythm Rule. Headings switch to Geist with `tracking-tight`. Lists use a hollow-bullet `◦` marker. Code blocks get a sticky language label via `pre::before { content: attr(data-language) }`. The footnotes section hides its h2 and dims to `opacity: 0.7`.
+The reading unit. `max-width: 68ch`, Newsreader, 1.75 leading set once on `.post`; vertical spacing follows The Vertical Rhythm Rule. Headings switch to Geist with `tracking-heading` (-0.01em, between Tailwind's `tight` and `normal`; h1 keeps `tracking-tight`). Lists use a hollow-bullet `◦` marker. Code blocks get a sticky language label via `pre::before { content: attr(data-language) }`. The footnotes section hides its h2 and dims to `opacity: 0.7`.
 
 ## 6. Do's and Don'ts
 
